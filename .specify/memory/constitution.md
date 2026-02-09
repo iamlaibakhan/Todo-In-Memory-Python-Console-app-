@@ -1,55 +1,51 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- 
+SYNC IMPACT REPORT:
+- Version change: N/A → 1.0.0 (initial version)
+- List of modified principles:
+  - Simplicity First, Scalability Later: Progressive enhancement approach where simplicity is prioritized in early phases with scalability considerations introduced gradually in later phases.
+  - Clean Architecture and Separation of Concerns: Maintain clear boundaries between components, ensuring each layer has well-defined responsibilities and dependencies flow in one direction.
+  - Deterministic Behavior in Early Phases: Early phases must exhibit predictable, deterministic behavior with no external dependencies or random elements affecting core functionality.
+  - Extensibility for AI and Cloud-Native Integrations: Design architecture to allow seamless integration of AI capabilities and cloud-native features in later phases without requiring major refactoring.
+  - Production-Grade Practices Phase-by-Phase: Introduce production-grade practices incrementally with each phase, ensuring code quality, testing, and operational readiness evolve progressively.
+  - Phase-Appropriate Technology Usage: Technology stack and architectural decisions must strictly align with the current phase requirements without premature optimization for future phases.
+- Added sections: Phase Constraints, Development Workflow
+- Removed sections: None
+- Templates requiring updates: 
+  - .specify/templates/plan-template.md ✅ reviewed - contains general constitution check that will work with new principles
+  - .specify/templates/spec-template.md ✅ reviewed - no specific constitution references to update
+  - .specify/templates/tasks-template.md ✅ reviewed - no specific constitution references to update
+  - .qwen/commands/sp.constitution.toml ✅ reviewed - no specific constitution references to update
+- Follow-up TODOs: None
+-->
+# In-Memory Console-Based Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Simplicity First, Scalability Later
+Progressive enhancement approach where simplicity is prioritized in early phases with scalability considerations introduced gradually in later phases.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Clean Architecture and Separation of Concerns
+Maintain clear boundaries between components, ensuring each layer has well-defined responsibilities and dependencies flow in one direction.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Deterministic Behavior in Early Phases
+Early phases must exhibit predictable, deterministic behavior with no external dependencies or random elements affecting core functionality.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Extensibility for AI and Cloud-Native Integrations
+Design architecture to allow seamless integration of AI capabilities and cloud-native features in later phases without requiring major refactoring.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Production-Grade Practices Phase-by-Phase
+Introduce production-grade practices incrementally with each phase, ensuring code quality, testing, and operational readiness evolve progressively.
 
-### [PRINCIPLE_6_NAME]
+### Phase-Appropriate Technology Usage
+Technology stack and architectural decisions must strictly align with the current phase requirements without premature optimization for future phases.
 
+## Phase Constraints
+Each phase has specific technological constraints that must be strictly followed. Phase 1: In-memory Python console app with no external persistence. Phase 2: Full-stack with Next.js, FastAPI, SQLModel, Neon DB. Phase 3: AI integration with OpenAI. Phase 4: Containerization with Kubernetes. Phase 5: Advanced cloud deployment with Kafka and Dapr.
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Development Workflow
+Each phase must build upon the previous phase without breaking existing functionality. Clear progression path with defined success criteria for each phase. Configuration via environment variables only.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+Constitution supersedes all other practices. Amendments require documentation and approval. All implementations must comply with phase-specific constraints and core principles.
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-02-07 | **Last Amended**: 2026-02-07
